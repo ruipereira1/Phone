@@ -1,0 +1,89 @@
+# Fossify Connect: verificação em emulador (telemóvel e tablet) e lint dos módulos.
+# Publica capturas, registos e relatório na versão "connect-verificacao".
+name: Connect · verificação
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [connect/main]
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: APK e lint dos módulos Connect
+        run: |
+          ./gradlew --no-daemon :app:assembleFossDebug
+          ./gradlew --no-daemon --continue :connect-core:lintDebug :connect-facetime:lintDebug :connect-simple-ui:lintDebug :connect-matrix:lintDebug || true
+          mkdir -p verificacao
+          cp app/build/outputs/apk/foss/debug/*.apk verificacao/app.apk
+          for m in connect-core connect-facetime connect-simple-ui connect-matrix; do
+            f=$(ls $m/build/reports/lint-results-debug.txt 2>/dev/null | head -1)
+            [ -n "$f" ] && cp "$f" verificacao/lint-$m.txt || echo "sem relatório" > verificacao/lint-$m.txt
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: verificacao/ }
+
+  emulador:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nome: telemovel
+            perfil: pixel_6
+          - nome: tablet
+            perfil: pixel_tablet
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: verificacao }
+      - name: Ativar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emulador e verificação
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.perfil }}
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front emulated
+          script: bash scripts/connect-verify.sh verificacao/app.apk resultados ${{ matrix.nome }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "resultados-${{ matrix.nome }}", path: resultados/ }
+
+  publicar:
+    needs: [apk, emulador]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: tudo }
+      - name: Publicar resultados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -f tudo/apk/app.apk
+          (cd tudo && zip -qr ../connect-verificacao.zip .)
+          NOTES="Verificação automática do Fossify Connect (${GITHUB_SHA::8}): capturas em emulador (telemóvel Pixel 6 e Pixel Tablet, API 34), registos e lint."
+          if gh release view connect-verificacao >/dev/null 2>&1; then
+            gh release upload connect-verificacao connect-verificacao.zip --clobber
+            gh release edit connect-verificacao --notes "$NOTES" --target "$GITHUB_SHA"
+          else
+            gh release create connect-verificacao connect-verificacao.zip --prerelease --target "$GITHUB_SHA" \
+              --title "Fossify Connect — verificação" --notes "$NOTES"
+          fi
