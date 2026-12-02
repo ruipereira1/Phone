@@ -60,7 +60,8 @@ class FaceTimeCallActivity : Activity() {
 
         setContentView(R.layout.connect_facetime_call)
         statusText = findViewById(R.id.connect_facetime_status)
-        statusText.text = getString(R.string.connect_facetime_status_joining, intent.getStringExtra(EXTRA_NAME) ?: "")
+        val callee = intent.getStringExtra(EXTRA_NAME)?.takeIf { it.isNotBlank() }
+        statusText.text = if (callee != null) getString(R.string.connect_facetime_status_joining, callee) else "FaceTime"
         micButton = findViewById(R.id.connect_facetime_mic)
         micButton.setOnClickListener { toggleMic() }
         findViewById<View>(R.id.connect_facetime_hangup).setOnClickListener { hangUp() }

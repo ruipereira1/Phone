@@ -79,10 +79,19 @@ adb logcat -s ConnectFaceTime:* chromium:W AndroidRuntime:E
 Não guardar logs com números de telefone, links FaceTime nem nomes. O código não regista nada
 disso (`FaceTimeLink.toString()` esconde a chave).
 
+## Verificação automática (emulador)
+
+O workflow `connect-verify.yml` corre em cada envio para `connect/main`. Usa um Pixel 6 e um
+Pixel Tablet com a API 34, cria contactos de teste e uma chamada perdida, e simula chamadas
+telefónicas com `adb emu gsm`. Depois tira capturas de todos os ecrãs, procura erros fatais e
+corre o lint. Os resultados ficam na versão `connect-verificacao`.
+
+Primeira execução (02-12-2026): sem erros fatais nos dois aparelhos e lint com 0 erros. A página
+oficial do FaceTime abriu dentro da WebView (com um link de exemplo, "This call is not
+available"), o que confirma que a Apple não bloqueia a WebView.
+
 ## Pendentes (próximas iterações)
 
-- Ecrã de chamada telefónica para idosos (ATENDER/REJEITAR enormes também nas chamadas GSM).
-  Precisa de um ponto de extensão mínimo no `CallActivity` da Fossify.
 - Modo tablet dedicado (Fase 4): arranque automático, recuperação após falhas, configuração
   remota dos contactos.
 - PoC-B (OpenBubbles): **o OpenBubbles não exporta nenhum intent para iniciar FaceTime**

@@ -27,6 +27,7 @@
             android:textStyle="bold" />
 
         <TextClock
+            android:id="@+id/connect_ui_home_date"
             android:layout_width="match_parent"
             android:layout_height="32dp"
             android:format12Hour="EEEE, d 'de' MMMM"
@@ -68,6 +69,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:baselineAligned="false"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 

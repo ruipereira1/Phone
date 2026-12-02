@@ -16,8 +16,7 @@
         <FrameLayout
             android:layout_width="300dp"
             android:layout_height="300dp"
-            android:background="@drawable/connect_bg_circulo"
-            android:clipToOutline="true">
+            android:background="@drawable/connect_bg_circulo">
 
             <ImageView
                 android:id="@+id/connect_ui_incoming_photo"
@@ -66,6 +65,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:baselineAligned="false"
         android:orientation="horizontal"
         android:paddingStart="48dp"
         android:paddingEnd="48dp"

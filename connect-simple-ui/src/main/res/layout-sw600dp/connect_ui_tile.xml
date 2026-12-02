@@ -12,8 +12,7 @@
         android:id="@+id/connect_ui_tile_frame"
         android:layout_width="match_parent"
         android:layout_height="240dp"
-        android:background="@drawable/connect_bg_foto_topo"
-        android:clipToOutline="true">
+        android:background="@drawable/connect_bg_foto_topo">
 
         <ImageView
             android:id="@+id/connect_ui_tile_photo"

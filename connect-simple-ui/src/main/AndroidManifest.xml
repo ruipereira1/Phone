@@ -52,6 +52,16 @@
             android:taskAffinity=".connect.incoming"
             android:theme="@style/ConnectUi.Incoming" />
 
+        <!-- Chamada telefónica normal no modo simplificado (Figma "7" / "M7"). -->
+        <activity
+            android:name="pt.familia.connect.ui.PhoneCallActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:taskAffinity=".connect.phonecall"
+            android:theme="@style/ConnectUi.Incoming" />
+
         <activity
             android:name="pt.familia.connect.ui.CaregiverActivity"
             android:exported="false"

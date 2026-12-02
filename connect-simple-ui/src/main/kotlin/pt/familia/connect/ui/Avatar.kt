@@ -8,6 +8,7 @@ import pt.familia.connect.core.FamilyContact
 
 /** Fotografia grande, ou as iniciais em fundo de alto contraste quando não há fotografia. */
 internal fun bindAvatar(context: Context, contact: FamilyContact, photo: ImageView, initials: TextView, sizePx: Int) {
+    clipToShape(photo.parent as? View)
     initials.visibility = View.GONE
     photo.visibility = View.VISIBLE
     initials.text = initialsOf(contact.name)
@@ -18,8 +19,17 @@ internal fun bindAvatar(context: Context, contact: FamilyContact, photo: ImageVi
     }
 }
 
+/**
+ * Recorta a fotografia pela forma do fundo (círculo ou cantos arredondados). O atributo XML
+ * `clipToOutline` só funciona a partir do Android 12; em código funciona desde o Android 5.
+ */
+internal fun clipToShape(view: View?) {
+    view?.clipToOutline = true
+}
+
+/** Iniciais do nome. Um contacto sem nome (só número) mostra um ícone de pessoa. */
 internal fun initialsOf(name: String): String =
-    name.split(' ', '-').filter { it.isNotBlank() }.let { parts ->
+    if (name.none { it.isLetter() }) "\uD83D\uDC64" else name.split(' ', '-').filter { it.isNotBlank() && it.first().isLetter() }.let { parts ->
         when {
             parts.isEmpty() -> "?"
             parts.size == 1 -> parts[0].take(2)

@@ -55,6 +55,12 @@ class HomeActivity : Activity() {
         missedBox = findViewById(R.id.connect_ui_home_missed)
         grid.adapter = adapter
         setupCaregiverGesture(findViewById(R.id.connect_ui_home_clock))
+        // Data na língua do aparelho ("quarta-feira, 2 de dezembro" / "Wednesday, December 2").
+        val datePattern = DateFormat.getBestDateTimePattern(java.util.Locale.getDefault(), "EEEEdMMMM")
+        findViewById<android.widget.TextClock>(R.id.connect_ui_home_date).apply {
+            format12Hour = datePattern
+            format24Hour = datePattern
+        }
         findViewById<Button>(R.id.connect_ui_home_setup).setOnClickListener {
             startActivity(Intent(this, CaregiverActivity::class.java))
         }
@@ -78,6 +84,8 @@ class HomeActivity : Activity() {
                 if (isDestroyed) return@post
                 adapter.items = family
                 adapter.notifyDataSetChanged()
+                // A altura da grelha só é conhecida depois do primeiro layout: volta a medir os cartões.
+                if (isTablet()) grid.post { adapter.notifyDataSetChanged() }
                 empty.visibility = if (family.isEmpty()) View.VISIBLE else View.GONE
                 showMissed(missed)
             }
@@ -151,6 +159,16 @@ class HomeActivity : Activity() {
 
     private fun isTablet() = resources.getBoolean(R.bool.connect_ui_tablet)
 
+    /** Altura da fotografia no tablet: até 3/4 da largura da coluna, sem ultrapassar o espaço livre. */
+    private fun tabletPhotoHeight(columnWidth: Int): Int {
+        val d = resources.displayMetrics.density
+        val gridHeight = if (grid.height > 0) grid.height else (resources.displayMetrics.heightPixels * 0.62f).toInt()
+        // nome (~76 dp) + 2 botões (96 dp cada) + espaços (12 + 16 dp) + margens da grelha (8 + 40 dp)
+        val fixed = ((76 + 96 * 2 + 12 + 16 + 8 + 40) * d).toInt()
+        val minPhoto = (120 * d).toInt()
+        return (gridHeight - fixed).coerceIn(minPhoto, maxOf(minPhoto, (columnWidth * 0.75).toInt()))
+    }
+
     private inner class FamilyAdapter : BaseAdapter() {
         var items: List<FamilyContact> = emptyList()
 
@@ -164,8 +182,9 @@ class HomeActivity : Activity() {
             val contact = items[position]
             // Largura do ecrã e não do pai: na primeira medição, o pai ainda pode ter largura 0.
             val size = resources.displayMetrics.widthPixels / maxOf(grid.numColumns, 1)
-            // Tablet: a fotografia acompanha a largura da coluna. Telemóvel: círculo fixo de 112 dp.
-            if (isTablet()) view.findViewById<View>(R.id.connect_ui_tile_frame).layoutParams.height = (size * 0.75).toInt()
+            // Tablet: a fotografia acompanha a largura da coluna, mas o cartão inteiro (fotografia,
+            // nome e dois botões) tem de caber na altura da grelha. Telemóvel: círculo fixo de 112 dp.
+            if (isTablet()) view.findViewById<View>(R.id.connect_ui_tile_frame).layoutParams.height = tabletPhotoHeight(size)
             view.findViewById<TextView>(R.id.connect_ui_tile_name).text = contact.name
             bindAvatar(
                 this@HomeActivity, contact,

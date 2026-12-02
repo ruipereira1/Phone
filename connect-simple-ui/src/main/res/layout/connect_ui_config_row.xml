@@ -6,8 +6,7 @@
     <FrameLayout
         android:layout_width="56dp"
         android:layout_height="56dp"
-        android:background="@drawable/connect_bg_circulo_simples"
-        android:clipToOutline="true">
+        android:background="@drawable/connect_bg_circulo_simples">
 
         <ImageView
             android:id="@+id/connect_ui_config_row_photo"

@@ -46,7 +46,7 @@
     <string name="connect_ui_caregiver_provider_off">Configurar %1$s</string>
     <string name="connect_ui_caregiver_mode">Modo de utilização</string>
     <string name="connect_ui_caregiver_simple_mode">Abrir sempre neste ecrã</string>
-    <string name="connect_ui_caregiver_launcher">Ecrã principal do tablet</string>
+    <string name="connect_ui_caregiver_launcher">Ecrã principal deste aparelho</string>
     <string name="connect_ui_caregiver_launcher_note">Depois de ligar esta opção, escolha “Fossify Connect” como app inicial. Recomendado só em tablets dedicados.</string>
     <string name="connect_ui_caregiver_fullscreen_permission">Permitir chamadas em ecrã inteiro (Android 14+)</string>
     <string name="connect_ui_caregiver_notifications_permission">Permitir notificações de chamadas</string>
@@ -58,7 +58,21 @@
     <string name="connect_ui_config_alert_notifications">⚠  Toque aqui para permitir avisos de chamadas</string>
     <string name="connect_ui_config_alert_fullscreen">⚠  Toque aqui para as chamadas aparecerem em ecrã inteiro</string>
     <string name="connect_ui_config_video_on">Vídeo configurado</string>
-    <string name="connect_ui_config_calls_only">Só chamadas · configurar vídeo</string>
+    <string name="connect_ui_config_calls_only">Só chamadas</string>
     <string name="connect_ui_config_no_number">Sem número de telefone</string>
     <string name="connect_ui_config_row_description">%1$s. Toque para configurar a videochamada.</string>
+
+    <string name="connect_ui_call_speaker">Altifalante</string>
+    <string name="connect_ui_call_mic">Microfone</string>
+    <string name="connect_ui_call_mic_off">Sem som</string>
+    <string name="connect_ui_call_vol_down">Mais baixo</string>
+    <string name="connect_ui_call_vol_up">Mais alto</string>
+    <string name="connect_ui_call_hangup">Desligar</string>
+    <string name="connect_ui_call_more">Teclado e mais opções  ›</string>
+    <string name="connect_ui_call_incoming">Chamada</string>
+    <string name="connect_ui_call_incoming_title">%1$s está a ligar</string>
+    <string name="connect_ui_call_dialing">A ligar…</string>
+    <string name="connect_ui_call_active">Em chamada · %1$s</string>
+    <string name="connect_ui_call_holding">Em espera</string>
+    <string name="connect_ui_call_ended">Chamada terminada</string>
 </resources>

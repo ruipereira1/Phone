@@ -26,8 +26,9 @@ log "contactos de teste (favoritos)"
 add_contact(){
   adb shell content insert --uri content://com.android.contacts/raw_contacts --bind account_type:n: --bind account_name:n:
   local rid; rid=$(adb shell content query --uri content://com.android.contacts/raw_contacts --projection _id | tail -1 | sed -E 's/.*_id=([0-9]+).*/\1/')
-  adb shell content insert --uri content://com.android.contacts/data --bind raw_contact_id:i:$rid \
-    --bind mimetype:s:vnd.android.cursor.item/name --bind "data1:s:$1"
+  # O nome tem espaços: vai entre aspas simples dentro do comando do adb shell.
+  adb shell "content insert --uri content://com.android.contacts/data --bind raw_contact_id:i:$rid \
+    --bind mimetype:s:vnd.android.cursor.item/name --bind 'data1:s:$1'"
   adb shell content insert --uri content://com.android.contacts/data --bind raw_contact_id:i:$rid \
     --bind mimetype:s:vnd.android.cursor.item/phone_v2 --bind "data1:s:$2" --bind data2:i:2
 }
@@ -58,9 +59,29 @@ shot 6-facetime
 
 log "4 · videochamada (link de exemplo, sem rede Apple válida)"
 adb shell am start -W -n $PKG/pt.familia.connect.facetime.FaceTimeCallActivity \
-  --es link "https://facetime.apple.com/join#v=1&p=exemplo&k=exemplo" --es name "Ana Silva" --es lookup "$LOOKUP"
+  --es link "'https://facetime.apple.com/join#v=1&p=exemplo&k=exemplo'" --es name "'Ana Silva'" --es lookup "$LOOKUP"
 shot 4-videochamada 8
 adb shell input keyevent KEYCODE_BACK
+
+log "7 · chamada de voz recebida (rede simulada do emulador)"
+adb shell am start -W -n $PKG/pt.familia.connect.ui.HomeActivity >/dev/null
+adb emu gsm call 912345018
+shot 7a-chamada-recebida 6
+log "atender"
+ACCEPT=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep 'connect_ui_call_accept' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/' | head -1)
+if [ -n "$ACCEPT" ]; then set -- $ACCEPT; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else log "botão Atender não encontrado"; fi
+shot 7b-em-chamada 6
+adb emu gsm cancel 912345018
+shot 7c-terminada 1
+sleep 3
+
+log "chamada de voz feita (A ligar…)"
+adb shell am start -a android.intent.action.CALL -d tel:936000441 -p $PKG
+shot 7d-a-ligar 6
+adb emu gsm accept 936000441
+shot 7e-ligada 5
+adb emu gsm cancel 936000441
+sleep 3
 
 log "telefone completo (Fossify)"
 adb shell am start -W -n $PKG/org.fossify.phone.activities.MainActivity

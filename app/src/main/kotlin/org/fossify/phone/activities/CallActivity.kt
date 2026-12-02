@@ -43,7 +43,11 @@ class CallActivity : SimpleActivity() {
     companion object {
         private const val AUDIO_ROUTE_RESYNC_DELAY_MS = 2000L
 
-        fun getStartIntent(context: Context): Intent {
+        // Fossify Connect: com o modo simplificado e uma só chamada normal, abre o ecrã simplificado.
+        fun getStartIntent(context: Context): Intent =
+            pt.familia.connect.app.ConnectPhoneBridge.simpleCallScreenIntent(context) ?: getFossifyStartIntent(context)
+
+        fun getFossifyStartIntent(context: Context): Intent {
             val openAppIntent = Intent(context, CallActivity::class.java)
             openAppIntent.flags = Intent.FLAG_ACTIVITY_BROUGHT_TO_FRONT or Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
             return openAppIntent
