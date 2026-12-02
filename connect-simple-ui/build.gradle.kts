@@ -17,6 +17,7 @@ android {
 
     sourceSets {
         getByName("main").java.directories.add("src/main/kotlin")
+        getByName("test").java.directories.add("src/test/kotlin")
     }
 
     compileOptions {
@@ -32,4 +33,5 @@ tasks.withType<KotlinCompile> {
 
 dependencies {
     implementation(project(":connect-core"))
+    testImplementation(libs.junit)
 }

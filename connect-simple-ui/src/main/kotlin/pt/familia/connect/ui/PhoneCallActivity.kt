@@ -68,6 +68,20 @@ class PhoneCallActivity : Activity() {
         render()
     }
 
+    /**
+     * O ecrã é singleInstance: se uma chamada nova chegar enquanto ainda mostra "Chamada
+     * terminada", o Android entrega-a aqui. Cancela o fecho e mostra a chamada nova.
+     */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        main.removeCallbacksAndMessages(null)
+        finishing = false
+        boundPhoto = null
+        render()
+        if (!isFinishing) main.post(ticker)
+    }
+
     override fun onResume() {
         super.onResume()
         main.post(ticker)
