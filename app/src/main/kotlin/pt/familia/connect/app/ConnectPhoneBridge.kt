@@ -52,6 +52,10 @@ object ConnectPhoneBridge : PhoneCallControl {
     }
 
     /** @return o ecrã simplificado, ou null para manter o ecrã da Fossify. */
+    /** No modo simplificado, a chamada recebida abre o ecrã inteiro mesmo com o aparelho desbloqueado. */
+    fun wantsFullScreen(context: Context): Boolean =
+        ConnectSettings.isSimpleModeEnabled(context) && PhoneCalls.control != null
+
     fun simpleCallScreenIntent(context: Context): Intent? {
         install()
         if (!ConnectSettings.isSimpleModeEnabled(context)) return null

@@ -52,7 +52,8 @@ class CallService : InCallService() {
         val lowPriority = when {
             isIncoming && isDeviceLocked -> false
             !isIncoming && isDeviceLocked -> false
-            isIncoming && !isDeviceLocked -> config.alwaysShowFullscreen
+            // Fossify Connect: no modo simplificado, a chamada recebida ocupa sempre o ecrã inteiro.
+            isIncoming && !isDeviceLocked -> config.alwaysShowFullscreen || pt.familia.connect.app.ConnectPhoneBridge.wantsFullScreen(this)
             else -> true
         }
 

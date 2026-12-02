@@ -17,6 +17,7 @@ no próprio código, para ser fácil de encontrar num conflito de merge.
 | `app/src/main/res/values/donottranslate.xml` | `app_name` = "Fossify Connect" | Identidade própria | Baixo |
 | `app/src/main/kotlin/org/fossify/phone/activities/SplashActivity.kt` | Abre o ecrã simplificado se estiver ligado; caso contrário, a `MainActivity` | É o único ponto de entrada; um ícone só | Baixo |
 | `app/src/main/kotlin/org/fossify/phone/activities/CallActivity.kt` | `getStartIntent` pergunta primeiro a `ConnectPhoneBridge` se deve abrir o ecrã de chamada simplificado; o código original passa para `getFossifyStartIntent` | Chamadas telefónicas normais com o ecrã para idosos (Figma "7"/"M7"); conferências e chamadas em espera usam sempre o ecrã da Fossify | Baixo (2 linhas) |
+| `app/src/main/kotlin/org/fossify/phone/services/CallService.kt` | Com o aparelho desbloqueado, a chamada recebida abre em ecrã inteiro também quando `ConnectPhoneBridge.wantsFullScreen` (modo simplificado) | Sem isto, o idoso só via uma notificação pequena no topo com "Answer/Decline" | Baixo (1 linha) |
 | `settings.gradle.kts` | `rootProject.name`; `include` dos módulos `connect-*` | Estrutura modular | Baixo |
 | `build.gradle.kts` | Plugin `com.android.library` declarado (`apply false`) | Módulos `connect-*` | Baixo |
 | `gradle/libs.versions.toml` | Alias `androidLibrary` (mesma versão do AGP); `junit` 4.13.2, **apenas para testes** | Módulos e testes JVM | Baixo |
