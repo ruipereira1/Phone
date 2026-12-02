@@ -76,7 +76,7 @@
     <string name="connect_ui_call_holding">Em espera</string>
     <string name="connect_ui_call_ended">Chamada terminada</string>
     <!-- Barra de baixo do início e lista de todos os contactos -->
-    <string name="connect_ui_home_contacts">Todos os contactos</string>
+    <string name="connect_ui_home_contacts">Contactos</string>
     <string name="connect_ui_home_settings_description">Configuração. Manter premido 3 segundos.</string>
     <string name="connect_ui_home_settings_hint">Para configurar, mantenha o dedo na roda durante 3 segundos.</string>
     <string name="connect_ui_home_no_permission">Para mostrar a família, a app precisa de ver os contactos.</string>
