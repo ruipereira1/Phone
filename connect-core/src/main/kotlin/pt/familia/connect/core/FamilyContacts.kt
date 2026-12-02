@@ -40,6 +40,43 @@ object FamilyContacts {
         return result
     }
 
+    /**
+     * Todos os contactos com número de telefone, por ordem alfabética, com o número preferido
+     * (predefinido, depois telemóvel). Uma só consulta à tabela de números, para ser rápido
+     * mesmo com agendas grandes.
+     */
+    fun allWithPhone(context: Context): List<FamilyContact> {
+        if (!canRead(context)) return emptyList()
+        data class Best(var contact: FamilyContact, var score: Int)
+        val byId = LinkedHashMap<Long, Best>()
+        context.contentResolver.query(
+            Phone.CONTENT_URI,
+            arrayOf(Phone.CONTACT_ID, Phone.LOOKUP_KEY, Phone.DISPLAY_NAME_PRIMARY, Phone.PHOTO_URI,
+                Phone.NUMBER, Phone.IS_SUPER_PRIMARY, Phone.TYPE),
+            null, null,
+            "${Phone.DISPLAY_NAME_PRIMARY} COLLATE LOCALIZED ASC",
+        )?.use { c ->
+            while (c.moveToNext()) {
+                val id = c.getLong(0)
+                val lookupKey = c.getString(1) ?: continue
+                val number = c.getString(4)?.takeIf { it.isNotBlank() } ?: continue
+                val score = when {
+                    c.getInt(5) > 0 -> 3
+                    c.getInt(6) == Phone.TYPE_MOBILE -> 2
+                    else -> 1
+                }
+                val current = byId[id]
+                if (current == null || score > current.score) {
+                    byId[id] = Best(
+                        FamilyContact(id, lookupKey, c.getString(2) ?: number, c.getString(3)?.let(Uri::parse), number),
+                        score,
+                    )
+                }
+            }
+        }
+        return byId.values.map { it.contact }
+    }
+
     fun byLookupKey(context: Context, lookupKey: String): FamilyContact? {
         if (!canRead(context)) return null
         val uri = ContactsContract.Contacts.CONTENT_LOOKUP_URI.buildUpon().appendPath(lookupKey).build()

@@ -62,6 +62,13 @@
             android:taskAffinity=".connect.phonecall"
             android:theme="@style/ConnectUi.Incoming" />
 
+        <!-- Todos os contactos (Figma "M8"). -->
+        <activity
+            android:name="pt.familia.connect.ui.ContactsActivity"
+            android:exported="false"
+            android:theme="@style/ConnectUi"
+            android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name="pt.familia.connect.ui.CaregiverActivity"
             android:exported="false"

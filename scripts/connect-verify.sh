@@ -47,6 +47,10 @@ log "1 · ecrã inicial"
 adb shell am start -W -n $PKG/org.fossify.phone.activities.SplashActivity
 shot 1-inicio 6
 
+log "2 · todos os contactos"
+adb shell am start -W -n $PKG/pt.familia.connect.ui.ContactsActivity
+shot 2-contactos
+
 log "5 · configuração"
 adb shell am start -W -n $PKG/pt.familia.connect.ui.CaregiverActivity
 shot 5-configuracao
@@ -90,6 +94,14 @@ shot 7-telefone-completo 6
 log "ecrã inicial depois de tudo"
 adb shell am start -W -n $PKG/pt.familia.connect.ui.HomeActivity
 shot 8-inicio-final
+
+log "9 · contactos recusados (não pode entrar em ciclo; mostra o botão Permitir)"
+adb shell pm revoke $PKG android.permission.READ_CONTACTS || true
+adb shell pm set-permission-flags $PKG android.permission.READ_CONTACTS user-fixed 2>/dev/null || true
+adb shell am start -W -n $PKG/pt.familia.connect.ui.HomeActivity
+shot 9-sem-permissao 8
+adb shell pm clear-permission-flags $PKG android.permission.READ_CONTACTS user-fixed 2>/dev/null || true
+adb shell pm grant $PKG android.permission.READ_CONTACTS || true
 
 adb logcat -d > "$OUT/$NAME-logcat.txt"
 if grep -E "FATAL EXCEPTION|AndroidRuntime: Process: $PKG" "$OUT/$NAME-logcat.txt" > "$OUT/$NAME-erros.txt"; then
