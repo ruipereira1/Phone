@@ -89,7 +89,7 @@ class ContactsActivity : Activity() {
                 this@ContactsActivity, contact,
                 view.findViewById<ImageView>(R.id.connect_ui_row_photo),
                 view.findViewById(R.id.connect_ui_row_initials),
-                (72 * resources.displayMetrics.density).toInt(),
+                (60 * resources.displayMetrics.density).toInt(),
             )
             view.findViewById<Button>(R.id.connect_ui_row_call).apply {
                 contentDescription = getString(R.string.connect_ui_call_description, contact.name)

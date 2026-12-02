@@ -30,7 +30,7 @@
     <string name="connect_ui_incoming_channel">Videochamadas recebidas</string>
 
     <string name="connect_ui_caregiver_title">Configuração</string>
-    <string name="connect_ui_caregiver_hint">Só para quem ajuda. Abre-se com um toque longo de 3 segundos no relógio.</string>
+    <string name="connect_ui_caregiver_hint">Só para quem ajuda. Abre-se mantendo o dedo 3 segundos na roda dentada (ou no relógio).</string>
     <string name="connect_ui_caregiver_family">Família</string>
     <string name="connect_ui_caregiver_add">＋  Adicionar familiar</string>
     <string name="connect_ui_caregiver_open_contacts">Abrir a app de contactos</string>

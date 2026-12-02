@@ -21,7 +21,10 @@
             style="@style/ConnectBotao"
             android:layout_width="wrap_content"
             android:background="@drawable/connect_bg_cartao"
+            android:drawableStart="@drawable/connect_ic_voltar"
             android:elevation="3dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="20dp"
             android:text="@string/connect_ui_contacts_back"
             android:textColor="@color/connect_texto"
             android:textSize="24sp" />
@@ -34,7 +37,7 @@
             android:maxLines="1"
             android:text="@string/connect_ui_contacts_title"
             android:textColor="@color/connect_texto"
-            android:textSize="34sp"
+            android:textSize="32sp"
             android:textStyle="bold" />
     </LinearLayout>
 

@@ -6,13 +6,13 @@
     android:background="@drawable/connect_bg_cartao"
     android:baselineAligned="false"
     android:gravity="center_vertical"
-    android:minHeight="104dp"
+    android:minHeight="96dp"
     android:orientation="horizontal"
     android:padding="12dp">
 
     <FrameLayout
-        android:layout_width="72dp"
-        android:layout_height="72dp"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
         android:background="@drawable/connect_bg_circulo_simples">
 
         <ImageView
@@ -29,7 +29,7 @@
             android:gravity="center"
             android:importantForAccessibility="no"
             android:textColor="@android:color/white"
-            android:textSize="30sp"
+            android:textSize="24sp"
             android:textStyle="bold"
             android:visibility="gone" />
     </FrameLayout>
@@ -38,25 +38,27 @@
         android:id="@+id/connect_ui_row_name"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="14dp"
-        android:layout_marginEnd="10dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp"
         android:layout_weight="1"
         android:ellipsize="end"
         android:maxLines="2"
         android:textColor="@color/connect_texto"
-        android:textSize="26sp"
+        android:textSize="25sp"
         android:textStyle="bold" />
 
     <Button
         android:id="@+id/connect_ui_row_call"
         style="@style/ConnectBotao"
         android:layout_width="wrap_content"
-        android:layout_height="80dp"
-        android:minHeight="80dp"
+        android:layout_height="72dp"
+        android:minHeight="72dp"
+        android:minWidth="0dp"
         android:background="@drawable/connect_bg_ligar"
         android:drawableStart="@drawable/connect_ic_telefone"
-        android:paddingStart="16dp"
-        android:paddingEnd="20dp"
+        android:drawablePadding="6dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="16dp"
         android:text="@string/connect_ui_contacts_call"
-        android:textSize="24sp" />
+        android:textSize="22sp" />
 </LinearLayout>
