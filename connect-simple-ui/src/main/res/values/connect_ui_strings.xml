@@ -69,7 +69,7 @@
     <string name="connect_ui_call_vol_up">Mais alto</string>
     <string name="connect_ui_call_hangup">Desligar</string>
     <string name="connect_ui_call_more">Teclado e mais opções  ›</string>
-    <string name="connect_ui_call_incoming">Chamada</string>
+    <string name="connect_ui_call_incoming">Está a ligar</string>
     <string name="connect_ui_call_incoming_title">%1$s está a ligar</string>
     <string name="connect_ui_call_dialing">A ligar…</string>
     <string name="connect_ui_call_active">Em chamada · %1$s</string>

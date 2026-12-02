@@ -98,8 +98,11 @@ class PhoneCallActivity : Activity() {
             Status.ACTIVE -> getString(R.string.connect_ui_call_active, elapsed(info.connectedAtMillis))
             Status.ENDED -> getString(R.string.connect_ui_call_ended)
         }
-        findViewById<TextView>(R.id.connect_ui_call_name).text =
-            if (incoming) getString(R.string.connect_ui_call_incoming_title, info.name) else info.name
+        // Só o nome (ou número) no título, para nunca ficar cortado; o estado diz "Está a ligar".
+        findViewById<TextView>(R.id.connect_ui_call_name).apply {
+            text = info.name
+            contentDescription = if (incoming) getString(R.string.connect_ui_call_incoming_title, info.name) else info.name
+        }
 
         setToggle(findViewById(R.id.connect_ui_call_speaker), info.speakerOn)
         findViewById<Button>(R.id.connect_ui_call_mic).apply {
